@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jewish Migration to America — A Historical Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream:  #f5f0e8;
+  --cream2: #ede8dc;
+  --cream3: #e2dcd0;
+  --ink:    #1a1714;
+  --ink2:   #3d3830;
+  --ink3:   #6b6458;
+  --ink4:   #9a9188;
+  --gold:   #8b6914;
+  --gold2:  #b8901a;
+  --rule:   rgba(26,23,20,0.12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(26,23,20,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 54px;
+}
+.nav-brand {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px; color: var(--cream);
+  text-decoration: none; letter-spacing: 0.01em;
+}
+.nav-brand em { color: var(--gold2); font-style: italic; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 11.5px; color: rgba(245,240,232,0.55);
+  text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a.cta {
+  background: var(--gold); color: var(--cream);
+  padding: 7px 16px; border-radius: 2px;
+  font-size: 11px; letter-spacing: 0.07em;
+}
+.nav-links a.cta:hover { background: var(--gold2); color: var(--cream); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 80px 0;
+}
+
+/* decorative background grid */
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,0.03) 59px, rgba(255,255,255,0.03) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,0.02) 59px, rgba(255,255,255,0.02) 60px);
+  pointer-events: none;
+}
+
+/* faint gold rule across the middle */
+#hero::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184,144,26,0.25), transparent);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 24px;
+  padding: 0 80px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 32px; height: 1px; background: var(--gold2);
+}
+
+.hero-title {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 400;
+  line-height: 1.0;
+  color: var(--cream);
+  padding: 0 80px;
+  max-width: 1100px;
+  letter-spacing: -0.01em;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold2);
+}
+
+.hero-sub {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px; font-style: italic;
+  color: rgba(245,240,232,0.5);
+  padding: 18px 80px 0;
+  max-width: 700px;
+  line-height: 1.6;
+}
+
+.hero-rule {
+  width: 60px; height: 1px;
+  background: var(--gold2);
+  margin: 40px 80px 0;
+}
+
+.hero-dates {
+  display: flex; gap: 0; padding: 32px 80px 0;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  margin-top: 40px;
+}
+.hero-date {
+  flex: 1; max-width: 200px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  padding: 0 28px 0 0; margin-right: 28px;
+}
+.hero-date:first-child { padding-left: 0; }
+.hd-num {
+  font-family: 'EB Garamond', serif;
+  font-size: 36px; font-weight: 400;
+  color: var(--cream); line-height: 1;
+  margin-bottom: 5px;
+}
+.hd-label { font-size: 10px; color: rgba(245,240,232,0.4); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 48px 80px 0;
+  background: var(--gold); color: var(--cream);
+  padding: 14px 28px; border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; transition: background 0.2s;
+}
+.hero-cta:hover { background: var(--gold2); }
+.hero-cta svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ── INTRO SECTION ── */
+#intro {
+  max-width: 1200px; margin: 0 auto;
+  padding: 100px 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+}
+.intro-left h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 38px; font-weight: 400; line-height: 1.25;
+  color: var(--ink); margin-bottom: 24px;
+}
+.intro-left h2 em { font-style: italic; color: var(--gold); }
+.intro-left p {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px; line-height: 1.8; color: var(--ink2); margin-bottom: 16px;
+}
+.intro-right {
+  padding-top: 12px;
+}
+.intro-pull {
+  font-family: 'EB Garamond', serif;
+  font-size: 26px; font-style: italic;
+  line-height: 1.5; color: var(--ink3);
+  border-left: 2px solid var(--gold);
+  padding-left: 28px;
+  margin-bottom: 32px;
+}
+.intro-divider { width: 40px; height: 1px; background: var(--rule); margin-bottom: 24px; }
+.intro-note { font-size: 12px; color: var(--ink4); line-height: 1.7; }
+
+/* ── ERAS SECTION ── */
+#eras {
+  background: var(--ink);
+  padding: 100px 80px;
+}
+.eras-header {
+  max-width: 1200px; margin: 0 auto 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 24px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.eras-header h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 32px; font-weight: 400; color: var(--cream);
+}
+.eras-header p { font-size: 12px; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; text-transform: uppercase; }
+
+.eras-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255,255,255,0.06);
+}
+.era-card {
+  background: var(--ink);
+  padding: 32px 28px;
+  transition: background 0.2s;
+  cursor: default;
+  border-top: 2px solid var(--era-c);
+}
+.era-card:hover { background: #22211e; }
+.era-n { font-size: 10px; color: rgba(245,240,232,0.25); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.era-d { font-size: 11px; color: var(--era-c); letter-spacing: 0.04em; margin-bottom: 10px; font-weight: 500; }
+.era-card h3 {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px; font-weight: 400; color: var(--cream);
+  line-height: 1.3; margin-bottom: 12px;
+}
+.era-card p { font-size: 12.5px; color: rgba(245,240,232,0.45); line-height: 1.7; }
+
+/* ── ATLAS PREVIEW ── */
+#atlas-section {
+  padding: 100px 80px;
+  background: var(--cream2);
+  text-align: center;
+}
+.atlas-label {
+  font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); font-weight: 500; margin-bottom: 16px;
+}
+#atlas-section h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 44px; font-weight: 400; color: var(--ink);
+  margin-bottom: 16px;
+}
+#atlas-section > p {
+  font-family: 'EB Garamond', serif;
+  font-style: italic; font-size: 18px; color: var(--ink3);
+  max-width: 600px; margin: 0 auto 40px; line-height: 1.6;
+}
+.atlas-frame {
+  max-width: 1200px; margin: 0 auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(26,23,20,0.12);
+}
+.atlas-frame iframe {
+  width: 100%; height: 640px; display: block; border: none;
+}
+.atlas-open-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 20px; font-size: 12px; color: var(--gold);
+  text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase;
+  font-weight: 500; transition: color 0.15s;
+}
+.atlas-open-link:hover { color: var(--gold2); }
+.atlas-open-link svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* ── SOURCES ── */
+#sources {
+  max-width: 1200px; margin: 0 auto;
+  padding: 100px 80px;
+}
+#sources h2 {
+  font-family: 'EB Garamond', serif;
+  font-size: 36px; font-weight: 400; color: var(--ink);
+  margin-bottom: 8px;
+}
+#sources .sh-sub {
+  font-family: 'EB Garamond', serif;
+  font-style: italic; font-size: 17px; color: var(--ink4);
+  margin-bottom: 48px;
+}
+.sources-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 80px; }
+.source-group h3 {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink4); font-weight: 500;
+  border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 16px;
+}
+.source-item { margin-bottom: 14px; }
+.source-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px; font-style: italic; color: var(--ink2);
+  margin-bottom: 2px;
+}
+.source-meta { font-size: 11.5px; color: var(--ink4); }
+.source-meta a { color: var(--gold); text-decoration: none; }
+.source-meta a:hover { text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 40px 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 2px solid var(--gold);
+}
+.footer-brand {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px; color: rgba(245,240,232,0.5);
+}
+.footer-brand em { color: var(--gold2); font-style: italic; }
+.footer-note { font-size: 11px; color: rgba(245,240,232,0.25); }
+
+/* ── SCROLL FADE ── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  nav {
+    height: auto;
+    min-height: 54px;
+    padding: 12px 20px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .nav-links {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  #hero { padding-bottom: 56px; }
+  .hero-eyebrow,
+  .hero-title,
+  .hero-sub {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .hero-title { font-size: clamp(44px, 13vw, 72px); }
+  .hero-dates {
+    padding: 28px 28px 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .hero-date {
+    max-width: none;
+    margin: 0;
+    padding-right: 16px;
+  }
+  .hero-cta { margin-left: 28px; margin-right: 28px; }
+  #intro,
+  .sources-cols {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  #intro,
+  #eras,
+  #atlas-section,
+  #sources {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  .eras-header { flex-direction: column; gap: 8px; }
+  .eras-grid { grid-template-columns: 1fr; }
+  .atlas-frame iframe { height: 600px; }
+  footer {
+    padding: 30px 28px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  nav { position: static; }
+  .nav-brand { width: 100%; }
+  .nav-links { justify-content: flex-start; }
+  .nav-links a { font-size: 10.5px; }
+  .hero-dates { grid-template-columns: 1fr; }
+  .atlas-frame iframe { height: 720px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="index.html">Jewish Migration to <em>America</em></a>
+  <div class="nav-links">
+    <a href="#intro">Overview</a>
+    <a href="#eras">Six Eras</a>
+    <a href="#atlas-section">Atlas</a>
+    <a href="#sources">Sources</a>
+    <a href="atlas.html" class="cta">Open Full Atlas →</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-eyebrow">Historical Atlas &nbsp;·&nbsp; 1654 – Present</div>
+
+  <h1 class="hero-title">
+    From Haven<br>to <em>Home</em>
+  </h1>
+  <p class="hero-sub">
+    The story of Jewish migration to America — six waves of movement, persecution, resilience, and community across four centuries.
+  </p>
+
+  <div style="padding:0 80px;margin-bottom:0;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,240,232,0.28);margin-top:32px;">By Aidon Hutchinson</div>
+  <div class="hero-dates">
+    <div class="hero-date">
+      <div class="hd-num">1654</div>
+      <div class="hd-label">First arrival</div>
+    </div>
+    <div class="hero-date">
+      <div class="hd-num">6</div>
+      <div class="hd-label">Migration eras</div>
+    </div>
+    <div class="hero-date">
+      <div class="hd-num">7M+</div>
+      <div class="hd-label">Jewish Americans today</div>
+    </div>
+    <div class="hero-date">
+      <div class="hd-num">23</div>
+      <div class="hd-label">Original refugees</div>
+    </div>
+  </div>
+
+  <a href="atlas.html" class="hero-cta">
+    <svg viewBox="0 0 16 16"><path d="M2 8h10M8 4l5 4-5 4"/></svg>
+    Explore the Interactive Atlas
+  </a>
+</section>
+
+<!-- ── INTRO ── -->
+<section id="intro">
+  <div class="intro-left reveal">
+    <h2>A journey four centuries<br>in the <em>making</em></h2>
+    <p>
+      In September 1654, twenty-three Jewish refugees arrived in the Dutch colony of New Amsterdam — the first documented Jewish community on American soil. They were Sephardic Jews, expelled from Spain and Portugal decades earlier, who had found temporary refuge in Dutch Brazil before the Portuguese conquest forced them north again.
+    </p>
+    <p>
+      In the nearly four centuries since, Jewish Americans have transformed the United States — and the United States has transformed them. This atlas traces six distinct waves of migration, each driven by different forces: religious persecution, economic law, violent pogroms, genocide, postwar prosperity, and the pull of a warmer climate.
+    </p>
+    <p>
+      Each era left a different imprint on American Jewish life — in language, in labor, in community, in culture.
+    </p>
+  </div>
+  <div class="intro-right reveal" style="transition-delay:0.15s">
+    <div class="intro-pull">
+      "From 23 refugees in 1654 to more than 7 million today — built wave by wave, generation by generation."
+    </div>
+    <div class="intro-divider"></div>
+    <p class="intro-note">
+      This project draws on primary source data from the Library of Congress, the Gilder Lehrman Institute of American History, the Jewish Women's Archive, PBS Jewish Americans, UJA-Federation of New York, and peer-reviewed scholarship on American Jewish demographics. Population figures represent scholarly estimates where precise census data is unavailable.
+    </p>
+  </div>
+</section>
+
+<!-- ── ERAS ── -->
+<section id="eras">
+  <div class="eras-header reveal">
+    <h2>Six Eras of Migration</h2>
+    <p>1654 – Present</p>
+  </div>
+  <div class="eras-grid reveal" style="transition-delay:0.1s">
+    <div class="era-card" style="--era-c:#7a5c1e">
+      <div class="era-n">Era 01</div>
+      <div class="era-d">1654 – 1840</div>
+      <h3>Sephardic Arrival</h3>
+      <p>Twenty-three refugees from Recife, Brazil found shelter in New Amsterdam under Dutch religious tolerance. They were merchants who founded America's first Jewish community and spread along the Eastern Seaboard.</p>
+    </div>
+    <div class="era-card" style="--era-c:#2d5a8e">
+      <div class="era-n">Era 02</div>
+      <div class="era-d">1840 – 1880</div>
+      <h3>German & Ashkenazi Wave</h3>
+      <p>Matrikel laws targeting Jewish households in German states drove hundreds of thousands of Ashkenazi Jews to America. The Jewish population grew from 15,000 to 300,000 in four decades.</p>
+    </div>
+    <div class="era-card" style="--era-c:#7a1f1f">
+      <div class="era-n">Era 03</div>
+      <div class="era-d">1880 – 1924</div>
+      <h3>Eastern European Mass Migration</h3>
+      <p>Pogroms, the May Laws, military conscription of 25 years, and economic devastation drove one third of Eastern European Jewry to America. New York's Lower East Side became the heart of Jewish immigrant life.</p>
+    </div>
+    <div class="era-card" style="--era-c:#4a3828">
+      <div class="era-n">Era 04</div>
+      <div class="era-d">1924 – 1945</div>
+      <h3>Immigration Act & the Holocaust</h3>
+      <p>The 1924 Immigration Act — built on pseudoscientific race theory — shut the door. When the Holocaust began in 1933, the United States admitted only ~165,000 of the refugees who needed rescue.</p>
+    </div>
+    <div class="era-card" style="--era-c:#1a5c3a">
+      <div class="era-n">Era 05</div>
+      <div class="era-d">1945 – 1970s</div>
+      <h3>Post-War Suburbanization</h3>
+      <p>The GI Bill, FHA mortgages, and new highways enabled Jewish families to leave immigrant neighborhoods for the suburbs. By 1970, 50% of urban Jewish Americans had relocated to suburban communities.</p>
+    </div>
+    <div class="era-card" style="--era-c:#1a3d6b">
+      <div class="era-n">Era 06</div>
+      <div class="era-d">1970s – Present</div>
+      <h3>Sunbelt Migration</h3>
+      <p>Warmer climate, job growth, and lower costs drew Jewish communities to Florida, California, Texas, and Arizona. Today the three largest US Jewish populations are in New York, California, and Florida.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── ATLAS ── -->
+<section id="atlas-section">
+  <div class="atlas-label reveal">Interactive Historical Atlas</div>
+  <h2 class="reveal" style="transition-delay:0.05s">Jewish Communities Throughout U.S. History</h2>
+  <h3 class="reveal" style="transition-delay:0.08s;font-family:'EB Garamond',serif;font-weight:400;font-style:italic;font-size:24px;color:var(--ink3);margin-bottom:8px;">Mapping Migration Over Time</h3>
+  <p class="reveal" style="transition-delay:0.1s">Navigate each era, hover cities for population data, and watch migration patterns unfold across American history.</p>
+
+  <div class="atlas-frame reveal" style="transition-delay:0.15s">
+    <iframe src="atlas.html" title="Jewish Migration Interactive Atlas" loading="lazy"></iframe>
+  </div>
+
+  <a href="atlas.html" class="atlas-open-link" target="_blank">
+    <svg viewBox="0 0 16 16"><path d="M4 12L12 4M12 4H6M12 4v6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    Open full-screen atlas
+  </a>
+</section>
+
+<!-- ── SOURCES ── -->
+<section id="sources">
+  <h2 class="reveal">Sources &amp; Further Reading</h2>
+  <p class="sh-sub reveal" style="transition-delay:0.05s">Primary sources, academic scholarship, and archival material consulted for this project.</p>
+
+  <div class="sources-cols reveal" style="transition-delay:0.1s">
+    <div class="source-group">
+      <h3>Primary Archives</h3>
+      <div class="source-item">
+        <div class="source-title">Haven to Home: 350 Years of Jewish Life in America</div>
+        <div class="source-meta">Library of Congress — <a href="https://www.loc.gov/exhibits/haventohome/" target="_blank">loc.gov/exhibits/haventohome</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">American Jewish Origins, 1654–1820</div>
+        <div class="source-meta">Gilder Lehrman Institute — <a href="https://www.gilderlehrman.org/history-resources/essays/american-jewish-origins-1654-1820" target="_blank">gilderlehrman.org</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Jewish Immigrants in New York</div>
+        <div class="source-meta">New York Public Library — <a href="https://libguides.nypl.org/jewishNYC/immigration" target="_blank">libguides.nypl.org</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Eastern European Immigrants in the United States</div>
+        <div class="source-meta">Jewish Women's Archive — <a href="https://jwa.org/encyclopedia/article/eastern-european-immigrants-in-united-states" target="_blank">jwa.org</a></div>
+      </div>
+    </div>
+
+    <div class="source-group">
+      <h3>Policy &amp; Demographic Sources</h3>
+      <div class="source-item">
+        <div class="source-title">The Immigration Act of 1924</div>
+        <div class="source-meta">U.S. Dept. of State, Office of the Historian — <a href="https://history.state.gov/milestones/1921-1936/immigration-act" target="_blank">history.state.gov</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Sephardic Jews in America</div>
+        <div class="source-meta">Jewish Heritage Alliance — <a href="https://jewishheritagealliance.com/sephardic-jews-in-america/" target="_blank">jewishheritagealliance.com</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">2025 UJA-Federation Community Study</div>
+        <div class="source-meta">UJA-Federation of New York — <a href="https://communitystudy.ujafedny.org" target="_blank">communitystudy.ujafedny.org</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Jewish Population by State</div>
+        <div class="source-meta">World Population Review — <a href="https://worldpopulationreview.com/state-rankings/jewish-population-by-state" target="_blank">worldpopulationreview.com</a></div>
+      </div>
+    </div>
+
+    <div class="source-group">
+      <h3>Academic Scholarship</h3>
+      <div class="source-item">
+        <div class="source-title">The Cambridge Companion to American Judaism — Preservation to Innovation</div>
+        <div class="source-meta">Cambridge University Press — <a href="https://www.cambridge.org/core/books/abs/cambridge-companion-to-american-judaism" target="_blank">cambridge.org</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Tracing History: Jewish Immigrants' Impact on New York City</div>
+        <div class="source-meta">Fordham University — <a href="https://now.fordham.edu/inside-fordham/faculty-reads/tracing-history-jewish-immigrants-impact-new-york-city/" target="_blank">now.fordham.edu</a></div>
+      </div>
+    </div>
+
+    <div class="source-group">
+      <h3>Media &amp; Primary Accounts</h3>
+      <div class="source-item">
+        <div class="source-title">Jewish Americans (Documentary Series)</div>
+        <div class="source-meta">PBS — <a href="https://www.pbs.org/jewishamericans/jewish_life/" target="_blank">pbs.org/jewishamericans</a></div>
+      </div>
+      <div class="source-item">
+        <div class="source-title">Immigrant Girl, Radical Woman: A Memoir from the Early Twentieth Century</div>
+        <div class="source-meta">Primary memoir account of Eastern European Jewish immigration experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">Jewish Migration to <em>America</em> — Historical Atlas</div>
+  <div class="footer-note">Made by <strong style="color:rgba(245,240,232,0.55)">Aidon Hutchinson</strong> &nbsp;·&nbsp; An educational project &nbsp;·&nbsp; Sources cited above</div>
+</footer>
+
+<script>
+/* Scroll reveal */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
